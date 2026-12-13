@@ -51,13 +51,22 @@ func ensureRow(table *Table, rowIndex int) *TableRow {
 			if before := rowIndex - logical; before > 0 {
 				beforeRow := table.TableRow[i]
 				setRepeat(&beforeRow.NumberRowsRepeated, before)
+
+				beforeRow.TableCell = make([]TableCell, len(beforeRow.TableCell))
+				copy(beforeRow.TableCell, table.TableRow[i].TableCell)
+
 				replacement = append(replacement, beforeRow)
 			}
 
 			replacement = append(replacement, base)
+
 			if after := logical + repeat - rowIndex - 1; after > 0 {
 				afterRow := table.TableRow[i]
 				setRepeat(&afterRow.NumberRowsRepeated, after)
+
+				afterRow.TableCell = make([]TableCell, len(afterRow.TableCell))
+				copy(afterRow.TableCell, table.TableRow[i].TableCell)
+
 				replacement = append(replacement, afterRow)
 			}
 
